@@ -30,19 +30,19 @@ export default function Galerie() {
           </h2>
         </motion.div>
 
-        {/* Grille 3×2 */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'rgba(42,37,32,0.08)' }}>
+        {/* Grille 3×2 desktop / 2×3 mobile */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1px', background: 'rgba(42,37,32,0.08)' }}>
           {MOTS.map((m, i) => (
             <motion.div
               key={m.label}
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
               viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08 }}
-              style={{ background: 'transparent', aspectRatio: '1/1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', padding: '1.5rem', cursor: 'default' }}
+              style={{ background: 'transparent', aspectRatio: '1/1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: 'clamp(0.75rem, 3vw, 1.5rem)', cursor: 'default' }}
             >
-              <p className="font-display" style={{ fontSize: 'clamp(1.3rem, 3vw, 2rem)', fontWeight: 300, fontStyle: 'italic', color: 'rgba(42,37,32,0.75)', textAlign: 'center' }}>
+              <p className="font-display" style={{ fontSize: 'clamp(1rem, 4vw, 2rem)', fontWeight: 300, fontStyle: 'italic', color: 'rgba(42,37,32,0.75)', textAlign: 'center' }}>
                 {m.label}
               </p>
-              <p className="font-body" style={{ fontSize: '0.75rem', letterSpacing: '0.05em', color: 'rgba(42,37,32,0.50)', textAlign: 'center' }}>
+              <p className="font-body" style={{ fontSize: 'clamp(0.6rem, 1.5vw, 0.75rem)', letterSpacing: '0.05em', color: 'rgba(42,37,32,0.50)', textAlign: 'center' }}>
                 {m.sub}
               </p>
             </motion.div>
